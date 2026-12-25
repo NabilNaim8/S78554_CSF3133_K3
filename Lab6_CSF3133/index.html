@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Web Dev Quiz</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 1. Header: introduces the quiz -->
+  <header>
+    <h1>Photosynthesis Quiz</h1>
+    <p>Answer each question before the timer runs out. Questions come in a different order every time.</p>
+  </header>
+
+  <main>
+    <!-- Start screen -->
+    <section id="start-screen">
+      <button id="start-btn" type="button">Start quiz</button>
+    </section>
+
+    <!-- 2. Quiz section: question, options, timer -->
+    <section id="quiz-section" class="hidden">
+      <div class="quiz-top">
+        <span id="progress">Question 1 of 5</span>
+        <span id="timer">Time left: 15s</span>
+      </div>
+
+      <h2 id="question-text"></h2>
+      <div id="options"></div>
+
+      <!-- 3. Feedback section: correct / incorrect -->
+      <section id="feedback" aria-live="polite"></section>
+
+      <!-- 4. Submit / next button -->
+      <button id="action-btn" type="button">Submit answer</button>
+    </section>
+  </main>
+
+  <!-- 5. Footer: score -->
+  <footer>
+    <p id="score">Score: 0</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
