@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visit Terengganu</title>
+  <!-- External CSS: most of the styling is in style.css -->
+  <link rel="stylesheet" href="style.css">
+  <!-- Internal CSS: rules for this page only -->
+  <style>
+    /* Internal rule 1: highlight the meter label */
+    #seats-info {
+      font-weight: bold;
+      color: #3a3b3b;
+    }
+    /* Internal rule 2: spacing for the submit button on this page */
+    .submit-btn {
+      margin-top: 10px;
+      padding: 8px 20px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HEADER: page title and tagline -->
+  <header>
+    <h1>Visit Terengganu</h1>
+    <p>Sun, sea and culture for students and visitors</p>
+  </header>
+
+  <!-- NAVIGATION BAR: unordered list linking to each section -->
+  <nav>
+    <ul>
+      <li><a href="#destinations">Destinations</a></li>
+      <li><a href="#video">Video</a></li>
+      <li><a href="#trip">Trip Form</a></li>
+    </ul>
+  </nav>
+
+  <!-- SECTION 1: Destinations (3 articles with promotion prices) -->
+  <section id="destinations">
+    <h2>Top Destinations</h2>
+
+    <article class="card">
+      <h3>Pulau Perhentian</h3>
+      <p>Crystal clear water and coral reefs, perfect for snorkelling.</p>
+      <p>Promotion: <span class="old-price">RM 299</span> <span class="price">RM 199</span></p>
+    </article>
+
+    <article class="card">
+      <h3>Pasar Payang</h3>
+      <p>Traditional market famous for keropok, batik and handicrafts+.</p>
+      <p>Promotion: <span class="old-price">RM 120</span> <span class="price">RM 80</span></p>
+    </article>
+
+    <article class="card">
+      <h3>Masjid Kristal</h3>
+      <p>A wonderful crystal landmark in Kuala Terengganu.</p>
+      <p>Promotion: <span class="old-price">RM 90</span> <span class="price">RM 60</span></p>
+    </article>
+
+    <!-- Meter: number of trip seats already filled -->
+    <p id="seats-info">Trip seats filled:
+      <meter min="0" max="40" value="28">28 out of 40</meter> 28 / 40
+    </p>
+  </section>
+
+  <!-- SECTION 2: Video with caption -->
+  <section id="video">
+    <h2>Watch and Explore</h2>
+    <figure class="center">
+      <video width="640" height="360" controls>
+        <source src="terengganu.mp4" type="video/mp4">
+      </video>
+      <figcaption class="caption">Discover the beauty of Terengganu in one minute.</figcaption>
+    </figure>
+  </section>
+
+  <!-- SECTION 3: Trip interest form -->
+  <section id="trip">
+    <h2>Register Your Trip Interest</h2>
+    <form class="trip-form" action="#" method="post">
+      <p>
+        <label for="name">Name:</label><br>
+        <input type="text" id="name" name="name" required>
+      </p>
+      <p>
+        <label for="email">E-mail:</label><br>
+        <input type="email" id="email" name="email" required>
+      </p>
+
+      <!-- Traveller type: radio buttons -->
+      <fieldset>
+        <legend>Traveller type</legend>
+        <input type="radio" id="student" name="traveller" value="student" checked>
+        <label for="student">Student</label>
+        <input type="radio" id="staff" name="traveller" value="staff">
+        <label for="staff">Staff</label>
+        <input type="radio" id="public" name="traveller" value="public">
+        <label for="public">Public</label>
+      </fieldset>
+
+      <!-- Interests: checkboxes -->
+      <fieldset>
+        <legend>Interests</legend>
+        <input type="checkbox" id="islands" name="interest" value="islands">
+        <label for="islands">Islands</label>
+        <input type="checkbox" id="food" name="interest" value="food">
+        <label for="food">Food</label>
+        <input type="checkbox" id="culture" name="interest" value="culture">
+        <label for="culture">Culture</label>
+        <input type="checkbox" id="nature" name="interest" value="nature">
+        <label for="nature">Nature</label>
+      </fieldset>
+
+      <input type="submit" class="submit-btn" value="Submit">
+    </form>
+  </section>
+
+  <!-- FOOTER: copyright and contact address -->
+  <footer>
+    <p>&copy; 2026 Visit Terengganu Tourism Office</p>
+    <address>
+      Contact: <a href="mailto:info@visitterengganu.example">info@visitterengganu.example</a>
+    </address>
+  </footer>
+
+</body>
+</html>

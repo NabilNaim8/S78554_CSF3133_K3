@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<!-- Lab Exercise 4: Academic Club Website - Responsive Webpage with HTML5 and CSS (CSF3133) -->
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Computer Science Club</title>
+
+    <!-- EXTERNAL CSS: main styles are in style.css -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- INTERNAL CSS: extra styles written inside this HTML file -->
+    <style>
+        /* Highlight box for the club welcome message */
+        .highlight {
+            background-color: #fff8d6;
+            border: 1px dashed #e0a800;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        /* Style for the note under the video */
+        .note {
+            font-size: 0.9rem;
+            color: #444;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- SEMANTIC: header - club name and tagline -->
+    <header>
+        <h1>Computer Science Club</h1>
+        <p>Inspiring Technologies.</p>
+    </header>
+
+    <!-- navigation bar built from an unordered list, linking to sections -->
+    <nav>
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#activities">Activities</a></li>
+            <li><a href="#video">Video</a></li>
+            <li><a href="#join">Join Us</a></li>
+        </ul>
+    </nav>
+
+    <main>
+
+        <!-- Home section / About the club -->
+        <section id="home">
+            <h2>Welcome to Our Club</h2>
+            <article>
+                <h3>About Us</h3>
+                <p class="highlight">
+                    We are a <strong>student-led academic club</strong> that helps members improve
+                    their <strong>programming, web design and study skills</strong> through workshops,
+                    group discussions and competitions. Everyone is welcome!
+                </p>
+                <p>
+                    Membership fee: <span class="old-price">RM 20</span> RM 10 per semester
+                    (special offer for new members).
+                </p>
+            </article>
+        </section>
+
+        <!-- Club activities section -->
+        <section id="activities">
+            <h2>Our Activities</h2>
+            <article>
+                <h3>Weekly Workshops</h3>
+                <p>
+                    Hands-on sessions on HTML, CSS, JavaScript, Java and Python every Wednesday evening,
+                    led by senior students and invited lecturers.
+                </p>
+            </article>
+            <article>
+                <h3>Study Groups and Competitions</h3>
+                <p>
+                    Join peer study groups before exams, or take part in coding contests and
+                    hackathons to test your skills.
+                </p>
+            </article>
+            <article>
+                <h3>Helpful Resources for learning?</h3>
+                <p>
+                    Learn more at <a href="https://developer.mozilla.org" target="_blank">MDN Web Docs</a>
+                    or <a href="https://www.w3schools.com" target="_blank">W3Schools</a>.
+                </p>
+            </article>
+        </section>
+
+        <!--Video section (embedded media with a caption) -->
+        <section id="video">
+            <h2>Club Introduction Video</h2>
+            <figure>
+                <!-- controls shows play/pause; width is 100% in CSS so it is responsive -->
+                <video controls preload="metadata">
+                    <source src="club.mp4" type="video/mp4">
+                </video>
+                <!-- Caption for the video -->
+                <figcaption>Computer Science Club activity.</figcaption>
+            </figure>
+        </section>
+
+        <!-- SEMANTIC: section - Membership registration form -->
+        <section id="join">
+            <h2>Join Our Club</h2>
+            <article>
+                <h3>Membership Registration</h3>
+                <form action="#" method="post">
+
+                    <!-- Name: text input -->
+                    <div class="form-group">
+                        <label for="name">Name:</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+
+                    <!-- Email: text input -->
+                    <div class="form-group">
+                        <label for="email">Email:</label>
+                        <input type="text" id="email" name="email" placeholder="Enter your student email" required>
+                    </div>
+
+                    <!-- Gender: radio buttons (same name = only one choice) -->
+                    <fieldset>
+                        <legend>Gender</legend>
+                        <input type="radio" id="male" name="gender" value="male">
+                        <label for="male">Male</label>
+                        <input type="radio" id="female" name="gender" value="female">
+                        <label for="female">Female</label>
+                    </fieldset>
+
+                    <!-- Favourite hobbies: checkboxes (multiple choices allowed) -->
+                    <fieldset>
+                        <legend>Favourite Hobbies</legend>
+                        <input type="checkbox" id="coding" name="hobbies" value="coding">
+                        <label for="coding">Coding</label>
+                        <input type="checkbox" id="reading" name="hobbies" value="reading">
+                        <label for="reading">Reading</label>
+                        <input type="checkbox" id="sports" name="hobbies" value="sports">
+                        <label for="sports">Sports</label>
+                        <input type="checkbox" id="gaming" name="hobbies" value="gaming">
+                        <label for="gaming">Gaming</label>
+                    </fieldset>
+
+                    <!-- Submit button -->
+                    <input type="submit" value="Join Now">
+                </form>
+            </article>
+        </section>
+
+    </main>
+
+    <!-- footer -->
+    <footer>
+        <p>&copy; 2026 Computer Science Academic Club. <a href="#home">Back to top</a></p>
+    </footer>
+
+</body>
+
+</html>
