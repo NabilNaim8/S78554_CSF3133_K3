@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>KampusFit Club Membership</title>
+  <link rel="stylesheet" href="lab7_ExerB.css">
+</head>
+<body>
+  <!-- Fixed side navigation -->
+  <nav class="sidenav">
+    <a href="#home">Home</a>
+    <a href="#about">About</a>
+    <a href="#coach">Coach</a>
+    <a href="#join">Join</a>
+  </nav>
+
+  <main>
+    <!-- Banner with semi-transparent text overlay -->
+    <header class="banner" id="home">
+      <img src="banner.webp" alt="KampusFit members training together">
+      <div class="overlay">
+        <h1>KampusFit Club</h1>
+        <p>Train together, grow stronger.</p>
+      </div>
+    </header>
+
+    <!-- About the club -->
+    <section id="about">
+      <h2>About the club</h2>
+      <p>KampusFit is a student club for anyone who wants to stay active, whether you are a beginner or a regular at the gym.</p>
+      <ul>
+        <li>Futsal, running, yoga and strength sessions</li>
+        <li>Weekly training on campus</li>
+        <li>Friendly challenges and club events</li>
+      </ul>
+    </section>
+
+    <!-- Coach profile card -->
+    <section id="coach">
+      <h2>Meet your coach</h2>
+      <div class="card">
+        <img src="coach.jpg" alt="Portrait of Coach Aiman">
+        <h3>Coach Aiman</h3>
+        <p class="role">Head Fitness Coach</p>
+        <p>Aiman helps students build safe training habits and reach their own goals at their own pace.</p>
+        <div class="social">
+          <a href="https://www.instagram.com/">Instagram</a>
+          <a href="https://www.facebook.com/">Facebook</a>
+          <a href="https://www.tiktok.com/">TikTok</a>
+        </div>
+        <a class="button" href="mailto:coach@example.com">Contact</a>
+      </div>
+    </section>
+
+    <!-- Sign-up form on a background image -->
+    <section id="join">
+      <h2>Join KampusFit</h2>
+      <div class="form-bg">
+        <form id="signup">
+          <!-- Progress bar above the form fields -->
+          <div class="progress"><div id="bar"></div></div>
+          <p id="status" aria-live="polite">0% complete</p>
+
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" required>
+
+          <label for="email">E-mail</label>
+          <input type="email" id="email" name="email" required>
+
+          <label for="phone">Phone number</label>
+          <input type="tel" id="phone" name="phone" pattern="[0-9+\- ]{9,15}" title="9 to 15 digits, for example 012-3456789" required>
+
+          <label for="activity">Preferred activity</label>
+          <select id="activity" name="activity" required>
+            <option value="">Choose an activity</option>
+            <option value="futsal">Futsal</option>
+            <option value="running">Running</option>
+            <option value="yoga">Yoga</option>
+            <option value="strength">Strength training</option>
+          </select>
+
+          <button type="submit" class="button">Sign up</button>
+          <p id="result" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <script src="lab7_ExerB.js"></script>
+</body>
+</html>

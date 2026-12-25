@@ -1,0 +1,55 @@
+/* Base and smooth scrolling */
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Trebuchet MS", Arial, sans-serif; line-height: 1.6; color: #2b1216; background: #fbf5f5; }
+
+/* Side navigation: fixed on the left */
+.sidenav { position: fixed; top: 0; left: 0; bottom: 0; width: 160px; padding-top: 30px; background: #800000; }
+.sidenav a { display: block; padding: 14px 20px; color: #fff; text-decoration: none; }
+.sidenav a:hover, .sidenav a:focus { background: #f2c14e; color: #4a0000; }
+
+/* Margin keeps the navigation from covering the content */
+main { margin-left: 160px; }
+section { padding: 40px 6%; }
+h2 { color: #800000; margin-top: 0; font-size: 1.8rem; }
+
+/* Banner and transparent text */
+.banner { position: relative; }
+.banner img { display: block; width: 100%; height: 420px; object-fit: cover; }
+.overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%);
+  width: 80%; max-width: 520px; padding: 16px; text-align: center; color: #fff;
+  background: rgba(128, 0, 0, 0.65); border-radius: 8px; }
+.overlay h1, .overlay p { margin: 4px 0; }
+
+/* Profile card */
+.card { max-width: 320px; margin: auto; padding: 24px; text-align: center; background: #fff; border-top: 6px solid #f2c14e; box-shadow: 0 4px 14px rgba(128, 0, 0, 0.15); }
+.card img { width: 140px; height: 140px; border-radius: 50%; object-fit: cover; }
+.role { color: #7a5257; margin-top: -12px; }
+.social { display: flex; justify-content: center; gap: 14px; margin-bottom: 18px; }
+.social a { color: #a52a2a; }
+.button { display: inline-block; padding: 10px 26px; font: inherit; color: #fff; background: #800000; border: 0; border-radius: 4px; text-decoration: none; cursor: pointer; }
+.button:hover { background: #a52a2a; }
+
+/* Form placed on a background image */
+.form-bg { padding: 40px 16px; background: #5c0a14 url("join.webp") center / cover no-repeat; }
+form { max-width: 420px; margin: auto; padding: 24px; background: rgba(255, 255, 255, 0.93); border-radius: 8px; }
+label { display: block; margin-top: 12px; font-weight: bold; }
+input, select { width: 100%; padding: 10px; font: inherit; border: 1px solid #a88a8e; border-radius: 4px; }
+form .button { width: 100%; margin-top: 18px; }
+
+/* Progress bar */
+.progress { height: 16px; background: #eedcdc; border-radius: 8px; overflow: hidden; }
+#bar { width: 0; height: 100%; background: #800000; transition: width 0.3s; }
+#status { margin: 6px 0; }
+
+/* Screens narrower than 768px */
+@media (max-width: 767px) {
+  .sidenav { width: 76px; }
+  .sidenav a { padding: 14px 8px; text-align: center; }
+  main { margin-left: 76px; }
+  section { padding: 28px 12px; }
+  .banner img { height: 280px; }
+  .overlay h1 { font-size: 1.4rem; }
+  .form-bg { padding: 16px 8px; }
+  form { padding: 16px; }
+}
