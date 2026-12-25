@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Ticket Booking</title>
+</head>
+<body>
+<!-- ERRORS FOUND IN THE GIVEN CODE (line numbers refer to the original code):
+Error 1 (Line 1): incomplete doctype. Fixed to: DOCTYPE html
+Error 2 (Line 9): tags wrongly nested, span was closed after h1. Fixed so span closes before h1.
+Error 3 (Line 11): span is an inline element but it wraps block elements. Changed to div.
+Error 4 (Line 36): closing tag of that span. Changed to match the div.
+Error 5 (Line 13): raw less-than sign used as text. Fixed with the entity for less-than.
+Error 6 (Line 13): ampersand entity missing the semicolon. Fixed to the entity for ampersand.
+Error 7 (Line 14): adult.value + child.value joins text (2 and 3 gives 23). Fixed with Number().
+Error 8 (Line 18): type="emial" is a typo, so no e-mail validation. Fixed to type="email".
+Error 9 (Line 22 and 23): input list="movies" does not match datalist id="movielist". Both now use "movielist".
+Error 10 (Line 32): range min="5" max="1" is reversed. Fixed to min="1" max="5".
+Error 11 (Line 33): output for="adult kid" but there is no id "kid". Fixed to "adult child".
+Error 12 (Line 38): wrong entity case (capital C). Fixed to the lowercase copyright entity.
+Error 13 (Lines 54-55): extra duplicate closing body and html tags. Removed.
+-->
+
+<!-- HEADER (Error 2 fixed: span now closes before h1) -->
+<div id="header">
+<h1>e-Ticket <span>Your Campus Cinema</span></h1>
+</div>
+
+<!-- CONTENT (Errors 3 and 4 fixed: span changed to div) -->
+<div id="content">
+<h2>Book Your Ticket</h2>
+<!-- Errors 5 and 6 fixed: &lt; and &amp; entities -->
+<p>Promotion: tickets &lt; RM10 for students &amp; staff!</p>
+
+<!-- Booking form. Error 7 fixed: Number() makes the values add as numbers.
+     NEW: second statement calculates the price (adult RM 12, child RM 8). -->
+<form action="booking.php" oninput="total.value = Number(adult.value) + Number(child.value); price.value = Number(adult.value) * 12 + Number(child.value) * 8">
+
+<label for="name">Name:</label>
+<input type="text" id="name" name="name" placeholder="Enter your name" required autofocus><br>
+
+<!-- Error 8 fixed: type="email". Also made required. -->
+<label for="email">E-mail:</label>
+<input type="email" id="email" name="email" required><br>
+
+<!-- NEW: phone number input (tel) with placeholder and required -->
+<label for="phone">Phone:</label>
+<input type="tel" id="phone" name="phone" placeholder="012-3456789" required><br>
+
+<label for="date">Show date:</label>
+<input type="date" id="date" name="date"><br>
+
+<!-- NEW: show time input -->
+<label for="time">Show time:</label>
+<input type="time" id="time" name="time"><br>
+
+<!-- Error 9 fixed: list="movielist" now matches the datalist id -->
+<label for="movie">Movie:</label>
+<input id="movie" name="movie" list="movielist"><br>
+<datalist id="movielist">
+<option value="Space Rangers">
+<option value="Kampung Comedy">
+<option value="Midnight Library">
+</datalist>
+
+<label for="adult">Adult tickets:</label>
+<input type="number" id="adult" name="adult" min="0" value="0"><br>
+<label for="child">Child tickets:</label>
+<input type="number" id="child" name="child" min="0" value="0"><br>
+
+<!-- Error 10 fixed: min and max were reversed -->
+<label for="rating">Rate our service:</label>
+<input type="range" id="rating" name="rating" min="1" max="5"><br>
+
+<!-- Error 11 fixed: for now lists the real ids (adult child) -->
+Total tickets: <output name="total" for="adult child">0</output><br>
+
+<!-- NEW: second output showing the total price (adult RM 12, child RM 8) -->
+Total price: RM <output name="price" for="adult child">0</output><br>
+
+<input type="submit" value="Book Now">
+</form>
+</div>
+
+<!-- NEW SECTION: sidebar listing movies. Each item uses strong (title), span (age rating) and a (trailer link) -->
+<div id="sidebar">
+<h2>Now Showing</h2>
+<ul>
+<li><strong>Space Rangers</strong> <span>PG13</span> <a href="https://example.com/space-rangers">Trailer</a></li>
+<li><strong>Kampung Comedy</strong> <span>U</span> <a href="https://example.com/kampung-comedy">Trailer</a></li>
+<li><strong>Midnight Library</strong> <span>18</span> <a href="https://example.com/midnight-library">Trailer</a></li>
+</ul>
+</div>
+
+<!-- FOOTER (Error 12 fixed: &copy; in lowercase).
+     NEW: footer text using entities for registered mark, less-than and ampersand. -->
+<div id="footer">
+<p>&copy; 2026 CineKampus. All rights reserved.</p>
+<p>e-Ticket&reg; &ndash; Campus Cinema &lt; RM10 every Tuesday for students &amp; staff</p>
+</div>
+<!-- Error 13 fixed: the duplicate closing tags at lines 54-55 were removed -->
+</body>
+</html>

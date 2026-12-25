@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>Campus Bakery Online Order</title>
+</head>
+<body>
+
+  <!-- HEADER: bakery name in h1, slogan in an inline span -->
+  <div id="header">
+    <h1>Campus Bakery&reg; <span>Fresh from our oven to your desk</span></h1>
+  </div>
+
+  <!-- NAV: three inline links separated by a pipe character -->
+  <div id="nav">
+    <a href="#content">Order</a> | <a href="#sidebar">Price List</a> | <a href="#footer">Contact</a>
+  </div>
+
+  <!-- CONTENT: introduction paragraph and the order form -->
+  <div id="content">
+    <h2>Welcome</h2>
+
+    <!-- Intro paragraph with four different inline elements: strong, em, span, a -->
+    <p>
+      We bake <strong>fresh cupcakes</strong> and <em>soft cake slices</em> every morning,
+      <span>made with pure butter</span>. Check our <a href="#sidebar">price list</a>
+      and pre-order below!
+    </p>
+
+    <h2>Place Your Order</h2>
+
+    <!-- Order form wrapped in a div.
+         The oninput attribute recalculates the total every time any field changes.
+         Number() is used so the values are added as numbers, not joined as text. -->
+    <div>
+      <form action="#" oninput="total.value = Number(cupcakes.value) * 3 + Number(slices.value) * 5">
+
+        <!-- Customer name: placeholder, required and autofocus -->
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" placeholder="Enter your name" required autofocus><br><br>
+
+        <!-- Phone number and e-mail: both required -->
+        <label for="phone">Phone:</label>
+        <input type="tel" id="phone" name="phone" placeholder="012-3456789" required><br><br>
+
+        <label for="email">E-mail:</label>
+        <input type="email" id="email" name="email" placeholder="you@example.com" required><br><br>
+
+        <!-- Pick-up date and time -->
+        <label for="pdate">Pick-up date:</label>
+        <input type="date" id="pdate" name="pdate"><br><br>
+
+        <label for="ptime">Pick-up time:</label>
+        <input type="time" id="ptime" name="ptime"><br><br>
+
+        <!-- Flavour: input linked to a datalist (list attribute matches the datalist id) -->
+        <label for="flavour">Flavour:</label>
+        <input id="flavour" name="flavour" list="flavours" placeholder="Choose or type a flavour"><br>
+        <datalist id="flavours">
+          <option value="Chocolate">
+          <option value="Vanilla">
+          <option value="Strawberry">
+          <option value="Red Velvet">
+          <option value="Pandan">
+        </datalist><br>
+
+        <!-- Icing colour picker and sweetness slider (1 to 5) -->
+        <label for="icing">Icing colour:</label>
+        <input type="color" id="icing" name="icing" value="#ff99cc"><br><br>
+
+        <label for="sweet">Sweetness:</label>
+        <input type="range" id="sweet" name="sweet" min="1" max="5" value="3">
+        <output id="sweetValue">50%</output><br><br>
+
+        <script>
+        const sweet = document.getElementById("sweet");
+        const sweetValue = document.getElementById("sweetValue");
+
+        const levels = {
+            1: "10%",
+            2: "25%",
+            3: "50%",
+            4: "75%",
+            5: "100%"
+        };
+
+        sweet.addEventListener("input", function () {
+            sweetValue.textContent = levels[sweet.value];
+        });
+        </script>
+
+        <!-- Price calculator: two number inputs, min 0, default 0 -->
+        <label for="cupcakes">Cupcakes (RM 3.00 each):</label>
+        <input type="number" id="cupcakes" name="cupcakes" min="0" value="0"><br><br>
+
+        <label for="slices">Cake slices (RM 5.00 each):</label>
+        <input type="number" id="slices" name="slices" min="0" value="0"><br><br>
+
+        <!-- Output element: name is used in oninput, "for" lists the input ids it depends on -->
+        Total price: RM <output name="total" for="cupcakes slices">0</output><br><br>
+
+        <!-- Submit button -->
+        <input type="submit" value="Place Order">
+      </form>
+    </div>
+  </div>
+
+  <!-- SIDEBAR: price list using an unordered list, with HTML entities -->
+  <div id="sidebar">
+    <h2>Price List</h2>
+    <ul>
+      <li>Cupcake: RM 3.00</li>
+      <li>Cake slice: RM 5.00</li>
+    </ul>
+    <!-- &reg; = registered mark, &gt; = greater-than sign -->
+    <p>CampusBake&reg; offer: Orders &gt; 10 pieces get a free drink!</p>
+  </div>
+
+  <!-- FOOTER: copyright using entities (&copy; &reg; &nbsp; &amp;) -->
+  <div id="footer">
+    <p>&copy; 2026 CampusBake&reg;&nbsp;&nbsp;|&nbsp;&nbsp;Cakes &amp; Cupcakes. All rights reserved.</p>
+  </div>
+</body>
+</html>
