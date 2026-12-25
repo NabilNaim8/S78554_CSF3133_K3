@@ -1,0 +1,206 @@
+/* Google Fonts: Poppins for headings, Lora for body text */
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;600&family=Poppins:wght@400;600;700&display=swap');
+
+/* ---------- Colour palette (based on UMT colours: purple and orange) ---------- */
+:root {
+    --purple: #4b2178;
+    --purple-dark: #331653;
+    --orange: #f28c28;
+    --light: #fdf8ff;
+    --text: #2b2b2b;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+/* ---------- Body background and base text ---------- */
+body {
+    margin: 0;
+    font-family: 'Lora', Georgia, serif;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: var(--text);
+    background: linear-gradient(180deg, #efe6f7 0%, #fdf8ff 60%, #ffffff 100%);
+    background-attachment: fixed;
+}
+
+/* ---------- Header ---------- */
+header {
+    background: linear-gradient(135deg, var(--purple) 0%, var(--purple-dark) 100%);
+    color: #fff;
+    text-align: center;
+    padding: 45px 15px;
+    border-bottom: 5px solid var(--orange);
+}
+
+header h1 {
+    margin: 0 0 8px;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-size: 2.2rem;
+}
+
+header p {
+    margin: 0;
+    text-align: center;   /* add this line */
+    font-style: italic;
+    color: #ffd9a8;
+}
+
+/* ---------- Navigation bar (distinct colour + hover effect) ---------- */
+nav {
+    background-color: var(--purple-dark);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+nav ul {
+    list-style-type: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+nav a {
+    display: block;
+    padding: 14px 24px;
+    color: #fff;
+    font-family: 'Poppins', Arial, sans-serif;
+    font-weight: 600;
+    text-decoration: none;
+    transition: background-color 0.3s, color 0.3s;
+}
+
+nav a:hover {
+    background-color: var(--orange);
+    color: var(--purple-dark);
+}
+
+/* ---------- Layout: spacing and margins separate each section ---------- */
+main {
+    max-width: 950px;
+    margin: 30px auto;
+    padding: 0 15px;
+}
+
+section {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 25px 30px;
+    margin-bottom: 30px;
+    box-shadow: 0 3px 10px rgba(75, 33, 120, 0.15);
+}
+
+h2 {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: var(--purple);
+    border-bottom: 3px solid var(--orange);
+    padding-bottom: 8px;
+    margin-top: 0;
+}
+
+h3 {
+    font-family: 'Poppins', Arial, sans-serif;
+    color: var(--purple-dark);
+}
+
+/* ---------- Paragraph alignment and spacing ---------- */
+p {
+    text-align: justify;
+    margin: 0 0 16px;
+}
+
+article {
+    margin-bottom: 25px;
+}
+
+a {
+    color: #ff5e00;
+    font-weight: 600;
+}
+
+a:hover {
+    color: var(--orange);
+}
+
+/* ---------- Table: borders, padding, alternating row colours, hover ---------- */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+}
+
+caption {
+    caption-side: bottom;
+    padding-top: 8px;
+    font-style: italic;
+    color: #666;
+}
+
+th,
+td {
+    border: 1px solid #cdb8e0;
+    padding: 12px 14px;
+    text-align: left;
+}
+
+th {
+    background-color: var(--purple);
+    color: #fff;
+    font-family: 'Poppins', Arial, sans-serif;
+}
+
+tbody tr:nth-child(even) {
+    background-color: #f4ecfa;
+}
+
+tbody tr:hover {
+    background-color: #ffe3c2;
+}
+
+/* ---------- Footer: subtle background, centred text ---------- */
+footer {
+    background-color: var(--purple-dark);
+    color: #e6daf0;
+    text-align: center;
+    padding: 18px 15px;
+    border-top: 3px solid var(--orange);
+    font-size: 0.95rem;
+}
+
+footer p {
+    text-align: center;
+    margin: 0;
+}
+
+/* ---------- Responsive design ---------- */
+@media (max-width: 650px) {
+    header h1 {
+        font-size: 1.5rem;
+    }
+
+    nav ul {
+        flex-direction: column;
+    }
+
+    nav a {
+        text-align: center;
+    }
+
+    section {
+        padding: 18px;
+    }
+
+    p {
+        text-align: left;
+    }
+
+    /* Let the table scroll sideways instead of breaking the layout */
+    table {
+        display: block;
+        overflow-x: auto;
+    }
+}
