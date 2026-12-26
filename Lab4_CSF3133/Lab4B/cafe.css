@@ -1,0 +1,52 @@
+/* ===== Navigation bar styles (moved from the page) ===== */
+ul {
+  list-style-type: none;      /* remove bullets */
+  margin: 0;
+  padding: 0;
+  background-color: #6E2C00;
+}
+li {
+  display: inline-block;
+}
+nav a {
+  display: block;
+  padding: 14px 22px;
+  text-transform: uppercase;
+  text-decoration: none;      /* remove underline */
+}
+nav a:link, nav a:visited { color: #ffffff; }
+nav a:hover  { background-color: #E67E22; color: #ffffff; }  /* different colour on hover */
+nav a:active { background-color: #C0392B; color: #ffffff; }
+
+/* ===== Video: responsive ===== */
+video {
+  max-width: 100%;
+  height: auto;
+}
+figcaption {
+  font-style: italic;
+  color: #555555;
+}
+
+/* ===== Promotion: old price crossed out ===== */
+.old-price {
+  text-decoration: line-through;
+  color: #888888;
+}
+
+/* ===== Feedback form ===== */
+.feedback-form {
+  background-color: #FDEBD0;
+  border: 2px solid #6E2C00;
+  padding: 15px;
+  width: 90%;
+  max-width: 480px;
+}
+.feedback-form input[type="text"],
+.feedback-form input[type="email"] {
+  width: 95%;
+  padding: 6px;
+}
+
+/* ===== Footer ===== */
+address { font-style: normal; }
